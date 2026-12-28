@@ -5,15 +5,24 @@ export default [
   eslintConfigLove,
   eslintConfigPrettier,
   {
+    files: ['vite.config.ts'],
     rules: {
-      semi: ['error', 'never'],
-      'comma-dangle': ['error', 'never']
+      'no-console': ['error', { allow: ['error'] }]
     }
   },
   {
-    files: ["**/*.tsx", "**/*.ts"],
+    files: ['src/logger.ts'],
+    rules: {
+      'no-console': 'off'
+    }
   },
   {
-    ignores: ['dist', 'eslint.config.js', 'vite.config.ts', 'utils'],
+    files: ['src/index.ts'],
+    rules: {
+      '@typescript-eslint/prefer-destructuring': 'off'
+    }
+  },
+  {
+    ignores: ['dist', 'eslint.config.js']
   }
 ]

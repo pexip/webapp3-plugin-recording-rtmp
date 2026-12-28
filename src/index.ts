@@ -4,13 +4,24 @@ import type {
   InfinityParticipant
 } from '@pexip/plugin-api'
 import { ParticipantActivities, registerPlugin } from '@pexip/plugin-api'
-import { pino } from 'pino'
+import { logger } from './logger'
 
-export const logger = pino()
+const {
+  VITE_PLUGIN_NAME: pluginName,
+  VITE_PLUGIN_VERSION: pluginVersion,
+  VITE_GIT_HASH: gitHash,
+  VITE_BUILD_DATE: buildDate
+} = import.meta.env
 
-const version = 0
+const [majorVersion] = pluginVersion.split('.')
+const version = Number(majorVersion)
+
+logger.info(
+  `Webapp3 plugin ${pluginName} v${pluginVersion} (${gitHash}, ${buildDate})`
+)
+
 const plugin = await registerPlugin({
-  id: 'recording-rtmp',
+  id: pluginName,
   version
 })
 
@@ -38,17 +49,15 @@ let recorderUri: string | null = null
 let me: InfinityParticipant | null = null
 
 plugin.events.participantsActivities.add(async (activitiesData) => {
-  for (const activityData of activitiesData) {
-    const { roomId, activity } = activityData
-    const { participant, type } = activity
-
-    if (
+  const recorderLeave = activitiesData.find(
+    ({ roomId, activity }) =>
       roomId === 'main' &&
-      type === ParticipantActivities.Leave &&
-      participant.uri === recorderUri
-    ) {
-      await handleRecorderLeave(participant)
-    }
+      activity.type === ParticipantActivities.Leave &&
+      activity.participant.uri === recorderUri
+  )
+
+  if (recorderLeave !== undefined) {
+    await handleRecorderLeave(recorderLeave.activity.participant)
   }
 })
 
@@ -63,7 +72,7 @@ const onBtnClick = async (): Promise<void> => {
     let { recordingUri } = config
 
     recordingUri = recordingUri.replace(
-      /{{\s*displayName\s*}}/gm,
+      /\{\{\s*displayName\s*\}\}/gv,
       me?.displayName ?? ''
     )
 
@@ -138,9 +147,10 @@ const startRecording = async (recordingUri: string): Promise<void> => {
 }
 
 const stopRecording = async (): Promise<void> => {
-  if (recorder !== null) {
-    const response = await recorder.disconnect()
-    if (response?.data.status === 'success') {
+  const currentRecorder = recorder
+  if (currentRecorder !== null) {
+    const response = await currentRecorder.disconnect()
+    if (response?.data.status === 'success' && recorder === currentRecorder) {
       recorder = null
     }
   }

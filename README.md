@@ -1,4 +1,4 @@
-# Web App 3 Plugin: Recording RTMP
+# Webapp3 Plugin: Recording RTMP
 
 The recording RTMP plugin can be used to record the audio and video from any
 conference. Internally, it sends the media through RTMP to a server that support
@@ -94,27 +94,30 @@ Your manifest will now look something like the following.
 }
 ```
 
-## Configure for development
+## Run for development
 
-If you want to test the plugin in your Pexip Infinity deployment, you will need
-to configure the `infinityUrl` in a `.env` file. You can create the file from
-the `.env.example` file that you can find in the root of the project.
+- To be able to build the plugin, you need to comply with the following versions
+  or higher:
 
-```bash
-$ cp .env.example .env
-```
+  | NodeJS   | NPM     |
+  | -------- | ------- |
+  | v22.19.0 | v10.0.0 |
 
-And now edit the file to set the `infinityUrl` variable with the URL of your
-Pexip Infinity deployment:
+- Create a file `.env` in the root of the project with the following content:
 
 ```env
-VITE_INFINITY_URL=https://your-pexip-infinity-url
+VITE_INFINITY_TARGET=<infinity_url>
+VITE_DEV_SERVER_PORT=<dev_server_port>
 ```
 
-When running the plugin in development mode, you can edit the configuration file
-`./dev-public/config.json` to set the `recordingUri` parameter.
+The `VITE_INFINITY_TARGET` variable is **mandatory** and should contain the URL
+of the Pexip Infinity system where you want to test the plugin.
 
-## Run for development
+The `VITE_DEV_SERVER_PORT` variable is an optional variable used to specify the
+port on which the development server will run. If not provided, it defaults to
+`5173`.
+
+You can check an example in the provided `.env.example` file.
 
 - Install all the dependencies:
 
@@ -128,10 +131,22 @@ $ npm i
 $ npm start
 ```
 
-The plugin will be served from https://localhost:5173, but you should access it
-thought the Web App 3 URL. You have more information about how to configure your
-environment in the
-[Developer Portal: Setup guide for plugin developers](https://developer.pexip.com/docs/plugins/webapp-3/setup-guide-for-plugin-developers).
+This opens `https://localhost:5173/webapp3/` (or the port set in
+`VITE_DEV_SERVER_PORT`) in your browser. The dev server proxies Webapp3 and its
+API from `VITE_INFINITY_TARGET` and serves a development branding manifest that
+loads your plugin from the dev server, so no manual branding setup is needed. A
+locally trusted HTTPS certificate is generated automatically with
+[mkcert](https://github.com/FiloSottile/mkcert) on the first run (it may ask for
+your password to install its local CA).
+
+## Run tests
+
+Tests use [Vitest](https://vitest.dev) and live next to the source files with
+the `.test.ts` suffix:
+
+```bash
+$ npm test
+```
 
 ## Build for production
 
@@ -148,7 +163,7 @@ $ npm run build
 ```
 
 Congrats! Your package is ready and it will be available in the `dist` folder.
-The next step is to create a Web App3 branding and copy `dist` into that
+The next step is to create a Webapp3 branding and copy `dist` into that
 branding.
 
 If you want to know more about how to deploy your plugin in Pexip Infinity,
