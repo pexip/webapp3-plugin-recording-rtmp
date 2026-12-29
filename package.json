@@ -1,5 +1,5 @@
 {
-  "name": "recording-rtmp",
+  "name": "webapp3-plugin-recording-rtmp",
   "version": "2.0.1",
   "description": "Pexip Webapp 3 plugin that lets hosts record a conference by streaming its audio and video to an RTMP or RTMPS server",
   "scripts": {
