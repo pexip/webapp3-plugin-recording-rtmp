@@ -1,29 +1,36 @@
 {
-  "name": "interpretation-plugin",
+  "name": "webapp3-plugin-recording-rtmp",
   "version": "2.0.1",
-  "description": "",
-  "main": "index.js",
+  "description": "Pexip Webapp 3 plugin that lets hosts record a conference by streaming its audio and video to an RTMP or RTMPS server",
   "scripts": {
     "start": "vite",
-    "build": "vite build",
-    "lint": "eslint ."
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Pexip AS",
+  "license": "Apache-2.0",
   "type": "module",
+  "engines": {
+    "node": "^22.19.0 || ^24.0.0 || >=26.0.0",
+    "npm": ">=10.0.0"
+  },
   "dependencies": {
-    "@pexip/plugin-api": "22.0.0",
-    "pino": "^10.0.0"
+    "@pexip/plugin-api": "22.4.1"
   },
   "devDependencies": {
-    "@types/node": "^24.7.0",
-    "eslint": "^9.37.0",
-    "eslint-config-love": "^130.0.0",
-    "eslint-config-prettier": "^10.1.8",
-    "prettier": "^3.6.2",
-    "typescript": "^5.9.3",
-    "vite": "^7.1.9",
-    "vite-plugin-mkcert": "^1.17.9"
+    "@types/node": "^26.6.12",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "eslint": "^10.17.0",
+    "eslint-config-love": "^158.0.0",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.5",
+    "vite-plugin-mkcert": "^2.1.0",
+    "vitest": "^5.1.2"
   }
 }

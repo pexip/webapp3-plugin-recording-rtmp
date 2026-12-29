@@ -1,0 +1,11 @@
+name: 'AUTO: PR Any CI'
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/call-build.yml
